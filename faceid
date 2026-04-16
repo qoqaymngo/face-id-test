@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Face ID Login</title>
+</head>
+<body>
+
+<h2>Login with Face ID</h2>
+
+<button onclick="login()">Войти через Face ID</button>
+
+<script>
+// генерация challenge
+function randomChallenge() {
+  return window.crypto.getRandomValues(new Uint8Array(32));
+}
+
+// login через WebAuthn
+async function login() {
+  try {
+    const publicKey = {
+      challenge: randomChallenge(),
+
+      // пусто = можно любой уже зарегистрированный ключ
+      allowCredentials: [],
+
+      userVerification: "required",
+
+      timeout: 60000
+    };
+
+    const assertion = await navigator.credentials.get({
+      publicKey
+    });
+
+    alert("Успешно авторизовано ✅");
+    console.log(assertion);
+
+  } catch (err) {
+    console.error(err);
+    alert("Ошибка: " + err.message);
+  }
+}
+</script>
+
+</body>
+</html>
